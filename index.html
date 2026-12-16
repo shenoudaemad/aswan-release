@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aswan-release · قرار البحرية</title>
+<style>
+:root{
+  --bg:#0b0f16; --panel:#131a24; --panel2:#1a2330; --line:#25313f;
+  --ink:#e9eef6; --dim:#8fa1b6; --acc:#4fc3a1; --acc2:#5fb0f0; --bad:#e2705f; --warn:#f6c453;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI","Noto Naskh Arabic",system-ui,-apple-system,sans-serif;line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 18px 60px}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.2px}
+h1 span{color:var(--acc)}
+.lede{margin:0;color:var(--dim);font-size:15px;max-width:780px}
+#lang{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;
+  padding:7px 13px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+#lang:hover{border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.verdict{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .k{color:var(--dim);font-size:13px;margin-bottom:4px}
+.stat .v{font-size:36px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:14px;font-weight:500;color:var(--dim);margin-inline-start:6px}
+.stat.plan .v{color:var(--acc)}
+.stat.price .v{color:var(--warn)}
+.say{margin:14px 0 0;font-size:15px}
+.say b{color:var(--acc);font-weight:600}
+h2{font-size:15px;margin:0 0 10px;color:var(--ink);font-weight:600}
+.cap{color:var(--dim);font-size:12.5px;margin-top:8px}
+canvas{width:100%;display:block;border-radius:10px}
+.presets{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.presets button{border:1px solid var(--line);background:var(--panel2);color:var(--dim);border-radius:8px;
+  padding:6px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.presets button:hover{color:var(--ink);border-color:var(--acc)}
+.presets button.on{color:#0b0f16;background:var(--acc);border-color:var(--acc);font-weight:600}
+.ctl{margin-bottom:13px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--dim);margin-bottom:4px}
+.ctl label b{color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:start;padding:6px 5px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-size:12px;font-weight:600}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.limits ul{margin:0;padding-inline-start:18px;color:var(--dim);font-size:13px}
+.limits li{margin-bottom:5px}
+footer{margin-top:22px;color:var(--dim);font-size:12.5px;text-align:center}
+footer a{color:var(--acc2)}
+@media (max-width:820px){ .grid{grid-template-columns:1fr} .verdict{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>aswan-release <span>·</span> <span id="t-title">قرار البحرية</span></h1>
+      <p class="lede" id="t-lede">السد العالي بطارية، والنهر اللي بيملاها. كل شهر بتختار تنزّل قد إيه: قد طلب الأرض، ولا أكتر عشان التيربينات. وكل متر بتنزّل بيه البحرية النهاردة هو كهرباء أقل الشهر الجاي. الأداة بتحسب أفضل خطة للسنة كلها.</p>
+    </div>
+    <button id="lang">English</button>
+  </header>
+
+  <div class="grid">
+    <div class="verdict">
+      <div class="stat plan">
+        <div class="k" id="t-plan">كهرباء السنة لو نهاية السنة على <span id="v-target">160</span> م</div>
+        <div class="v"><span id="v-energy">–</span><small id="t-gwh">جيجاوات ساعة</small></div>
+      </div>
+      <div class="stat price">
+        <div class="k" id="t-price">ثمن المتر الواحد في البحرية</div>
+        <div class="v"><span id="v-price">–</span><small id="t-gwh2">جيجاوات ساعة لكل متر</small></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 id="t-frontier">الثمن: كل متر تحتفظ بيه في البحرية</h2>
+      <canvas id="frontier" height="290"></canvas>
+      <div class="cap" id="t-frontiercap">الأفقي: نهاية السنة على كام متر. الرأسي: أقصى كهرباء ممكنة. النقطة الحمراء = لو فتحت التيربينات كل شهر.</div>
+    </div>
+
+    <div class="panel">
+      <h2 id="t-path">البحرية على مدار السنة</h2>
+      <canvas id="path" height="290"></canvas>
+      <div class="cap" id="t-pathcap">الأخضر = الخطة المحسوبة. الأحمر = الطمع. الخط المتقطع = أرضية ١٥٠ متر.</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2 id="t-inputs">السنة</h2>
+      <div class="presets" id="presets"></div>
+      <div id="controls"></div>
+      <p class="say" id="verdict"></p>
+    </div>
+    <div class="panel">
+      <h2 id="t-table">الخطة شهر بشهر</h2>
+      <table>
+        <thead><tr id="thead"></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel limits">
+    <h2 id="t-limits">الحدود الصادقة</h2>
+    <ul id="limits-list"></ul>
+  </div>
+
+  <footer id="t-foot"></footer>
+</div>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
